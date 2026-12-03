@@ -347,3 +347,17 @@ section.hero{position:relative;background:linear-gradient(115deg,#130f39 35%,#2b
 .end{background:linear-gradient(120deg,#b9b7f7,#d9d6fb 50%,#8b77db);color:#17123f}.end p{color:#2f2766}.end .btn{color:#17123f;border-color:#6d3df0;background:rgba(255,255,255,.5)}.end .btn.solid{background:#fff;color:#5b2bd9}
 @media(max-width:1000px){.xp-wrap .xp-grid,.two{grid-template-columns:minmax(0,1fr)}.strip6{border-radius:16px}}
 @media(max-width:720px){.links{background:#130f39}}
+
+/* ---- projects: 2 feature cards + 3 cards ---- */
+.pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;max-width:none;margin:32px 0 0;grid-auto-rows:auto}
+.pipe li,.pipe li:nth-child(n){grid-column:span 2;display:flex}
+.pipe li:nth-child(-n+2){grid-column:span 3}
+.pipe article{width:100%;border-radius:16px;overflow:hidden}
+.pipe article img{aspect-ratio:16/10;object-fit:cover!important;object-position:top!important;background:none}
+.pipe li:nth-child(-n+2) article{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:8px 22px;align-content:center;padding:18px}
+.pipe li:nth-child(-n+2) article img{grid-column:1;grid-row:1/6;margin:0;width:100%;border-radius:10px;border:1px solid var(--line);align-self:center}
+.pipe li:nth-child(-n+2) article>:not(img){grid-column:2}
+.pipe li:nth-child(-n+2) h3{font-size:22px}
+@media(max-width:1000px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.pipe li,.pipe li:nth-child(n){grid-column:auto}.pipe li:nth-child(5){grid-column:1/-1}
+.pipe li:nth-child(-n+2) article{display:flex;padding:18px}.pipe li:nth-child(-n+2) article img{margin:-18px -18px 8px;width:calc(100% + 36px);border-radius:0;border:0;border-bottom:1px solid var(--line)}.pipe li:nth-child(-n+2) h3{font-size:17px}}
+@media(max-width:700px){.pipe{grid-template-columns:minmax(0,1fr)}.pipe li:nth-child(5){grid-column:auto}}
