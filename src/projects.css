@@ -1,0 +1,43 @@
+.gallery{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.gallery>li{display:flex}
+.work{container-type:inline-size;display:flex;flex-direction:column;width:100%;padding:8px;border-radius:14px;background:rgba(255,255,255,.55);border:1px solid rgba(109,61,240,.18);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.work:hover{transform:translateY(-4px);border-color:rgba(109,61,240,.5);box-shadow:0 22px 40px -28px rgba(65,46,147,.7)}
+.work-frame{aspect-ratio:16/10;overflow:hidden;border-radius:8px;background:#e5e1f9;box-shadow:inset 0 0 0 1px rgba(23,18,63,.08)}
+.work-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s ease}
+.work:hover .work-frame img{transform:scale(1.05)}
+.work-text{flex:1;display:flex;flex-direction:column;padding:clamp(10px,5cqw,16px) clamp(6px,3.4cqw,10px) 8px}
+.work-meta{display:flex;align-items:baseline;font-size:clamp(10px,4.4cqw,11.5px);letter-spacing:.08em;text-transform:uppercase;color:#7a74a8}
+.work h3{margin:8px 0 6px;font:500 clamp(18px,9.2cqw,24px)/1.15 'Fraunces',Georgia,serif;letter-spacing:-.01em;color:#17123f}
+.work-desc{font-size:clamp(12.5px,5.7cqw,14px);line-height:1.55;color:#55507d;min-height:4.65em}
+.work-stack{margin-top:8px;padding-top:8px;border-top:1px solid rgba(23,18,63,.1);font-size:clamp(11px,4.9cqw,12.5px);line-height:1.5;color:#7a74a8;min-height:3.6em}
+.work-links{display:flex;gap:16px;margin-top:auto;padding-top:6px}
+.work-links a{display:inline-flex;align-items:center;gap:3px;font-size:clamp(12.5px,5.5cqw,14px);font-weight:600;color:#412e93;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;padding-bottom:2px;transition:background-size .25s,color .2s}
+.work-links a:hover{background-size:100% 1.5px;color:#6d3df0}
+.work-links svg{width:14px;height:14px}
+.work a:focus-visible{outline:2px solid #6d28d9;outline-offset:3px;border-radius:3px}
+@media(max-width:1059px){
+.gallery{grid-template-columns:minmax(0,1fr);gap:14px;max-width:none}
+.work{flex-direction:row;gap:20px;padding:10px;align-items:stretch}
+.work-frame{flex:0 0 clamp(220px,36%,380px);aspect-ratio:16/10;align-self:center}
+.work-text{padding:6px 10px 6px 0;justify-content:center}.work-desc,.work-stack{min-height:0}
+.work-links{margin-top:12px}
+}
+@media(max-width:560px){
+.work{flex-direction:column;gap:0}.work-frame{flex:none;width:100%;align-self:auto}.work-text{padding:14px 6px 6px}
+}
+@media(prefers-reduced-motion:reduce){.work,.work-frame img{transition:none}.work:hover,.work:hover .work-frame img{transform:none}}
+
+@media(min-width:1700px){.gallery{gap:22px}}
+
+.work-links{gap:10px;flex-wrap:nowrap}.work-links a{white-space:nowrap;font-size:clamp(11.5px,5.2cqw,14px)}.work-links svg{width:12px;height:12px}
+
+/* ---- hover: screenshot opens up inside the card (card size never changes) ---- */
+@media(min-width:1060px) and (hover:hover){
+.work{position:relative;--fh:clamp(118px,10.2vw,150px)}
+.work-frame{aspect-ratio:auto;height:var(--fh);overflow:visible}
+.work-frame img{position:absolute;left:8px;top:8px;width:calc(100% - 16px);height:calc(100% - 16px);z-index:2;object-position:left top;border-radius:8px;transform:none!important;clip-path:inset(0 0 calc(100% - var(--fh)) 0 round 8px);transition:clip-path .6s cubic-bezier(.2,.7,.2,1)}
+.work:hover .work-frame img,.work:focus-within .work-frame img{clip-path:inset(0 0 54px 0 round 8px)}
+.work-links{position:relative;z-index:3}
+.work-stack{transition:opacity .25s}
+.work:hover .work-stack,.work:focus-within .work-stack{opacity:0}
+}

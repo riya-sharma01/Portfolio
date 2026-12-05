@@ -1,0 +1,19 @@
+/* ---- fit to laptop screens + display serif ---- */
+h2,.hx h1{font-family:'Fraunces',Georgia,serif;font-weight:500}
+h2{font-size:clamp(28px,2.9vw,40px);letter-spacing:-.02em}
+.hx h1{font-size:clamp(44px,min(6vw,10.5vh),80px);letter-spacing:-.03em;line-height:1.06}
+section#home.hx{padding:clamp(88px,15vh,132px) 0 clamp(80px,13vh,130px)}
+.hx-lead{font-size:clamp(14.5px,1.15vw,16px)}.hx-role{font-size:clamp(18px,1.7vw,24px)}
+.hx-btn{padding:clamp(11px,1.8vh,14px) 22px;font-size:14.5px}
+.hx-scene{max-width:min(620px,calc((100vh - 130px) * 1.12))}
+@media(max-width:1536px){
+.wrap{width:min(1160px,100% - 56px)}
+section{padding:68px 0}
+.hx-screen pre{font-size:12px}
+}
+@media(max-height:760px) and (min-width:901px){
+section#home.hx{padding:84px 0 84px}
+.hx-status{padding:5px 12px;font-size:12px}.hx-cta{margin-top:22px}.hx-social{margin-top:18px}.hx h1{margin:12px 0 6px}.hx-lead{margin-top:12px}.hx-edu{margin-top:10px}
+.hx-scene{padding:50px 34px 64px}
+}
+@media(max-width:900px){section{padding:56px 0}}
