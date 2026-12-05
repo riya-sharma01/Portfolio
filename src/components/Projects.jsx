@@ -15,7 +15,7 @@ export default function Projects() {
         {PROJECTS.map((p) => (
           <li key={p.id}>
             <article className="work">
-              <div className="work-frame">
+              <div className="work-frame" onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--zx", ((e.clientX - r.left) / r.width) * 100 + "%"); e.currentTarget.style.setProperty("--zy", ((e.clientY - r.top) / r.height) * 100 + "%"); }}>
                 <img src={`${import.meta.env.BASE_URL}shots/${p.id}.jpg`} alt={`${p.name} screenshot`} width="800" height="500" loading="lazy" />
               </div>
               <div className="work-text">

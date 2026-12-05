@@ -31,13 +31,7 @@
 
 .work-links{gap:10px;flex-wrap:nowrap}.work-links a{white-space:nowrap;font-size:clamp(11.5px,5.2cqw,14px)}.work-links svg{width:12px;height:12px}
 
-/* ---- hover: screenshot opens up inside the card (card size never changes) ---- */
-@media(min-width:1060px) and (hover:hover){
-.work{position:relative;--fh:clamp(118px,10.2vw,150px)}
-.work-frame{aspect-ratio:auto;height:var(--fh);overflow:visible}
-.work-frame img{position:absolute;left:8px;top:8px;width:calc(100% - 16px);height:calc(100% - 16px);z-index:2;object-position:left top;border-radius:8px;transform:none!important;clip-path:inset(0 0 calc(100% - var(--fh)) 0 round 8px);transition:clip-path .6s cubic-bezier(.2,.7,.2,1)}
-.work:hover .work-frame img,.work:focus-within .work-frame img{clip-path:inset(0 0 54px 0 round 8px)}
-.work-links{position:relative;z-index:3}
-.work-stack{transition:opacity .25s}
-.work:hover .work-stack,.work:focus-within .work-stack{opacity:0}
-}
+/* ---- hover: whole screenshot at rest, zooms in toward the cursor (card size never changes) ---- */
+.work-frame img{object-position:center;transform-origin:var(--zx,50%) var(--zy,50%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.work:hover .work-frame img{transform:scale(1.9)}.work-frame{cursor:zoom-in}}
+@media(prefers-reduced-motion:reduce){.work:hover .work-frame img{transform:none}}
